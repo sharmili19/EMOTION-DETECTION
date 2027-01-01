@@ -1,3 +1,4 @@
+import os
 import cv2, numpy as np
 from flask import Flask, request, jsonify
 from emotion_detector import EmotionDetector
@@ -30,4 +31,4 @@ def analyze():
         return jsonify(error="Prediction failed for this frame."), 500
 
 if __name__ == "__main__":
-    app.run(host="127.0.0.1", port=5000)
+    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)))
